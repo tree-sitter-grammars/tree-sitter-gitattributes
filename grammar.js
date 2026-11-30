@@ -64,14 +64,16 @@ module.exports = grammar({
   rules: {
     file: $ => repeat($._line),
 
-    _line: $ => seq(
-      optional($._space),
-      optional(choice(
-        $.comment,
-        $._attr_list,
-        $.macro_def
-      )),
-      choice($._eol, $._eof)
+    _line: $ => choice(
+      seq(optional($._space), optional($._entry), $._eol),
+      // The last line can end at the end of input instead of a line break, unless it is empty.
+      seq(choice(seq($._space, optional($._entry)), $._entry), eof())
+    ),
+
+    _entry: $ => choice(
+      $.comment,
+      $._attr_list,
+      $.macro_def
     ),
 
     _attr_list: $ => seq(
@@ -213,8 +215,6 @@ module.exports = grammar({
 
     _space: _ => prec(-1, /[ \t]+/),
 
-    _eol: _ => /\r?\n/,
-
-    _eof: _ => '\0'
+    _eol: _ => /\r?\n/
   }
 });

@@ -11,57 +11,95 @@
       }
     },
     "_line": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_space"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
               "type": "CHOICE",
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "comment"
+                  "name": "_space"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_attr_list"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "macro_def"
+                  "type": "BLANK"
                 }
               ]
             },
             {
-              "type": "BLANK"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_entry"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_eol"
             }
           ]
         },
         {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_eol"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_space"
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_entry"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_entry"
+                }
+              ]
             },
             {
-              "type": "SYMBOL",
-              "name": "_eof"
+              "type": "EOF"
             }
           ]
+        }
+      ]
+    },
+    "_entry": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "comment"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_attr_list"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "macro_def"
         }
       ]
     },
@@ -961,10 +999,6 @@
     "_eol": {
       "type": "PATTERN",
       "value": "\\r?\\n"
-    },
-    "_eof": {
-      "type": "STRING",
-      "value": "\u0000"
     }
   },
   "extras": [],

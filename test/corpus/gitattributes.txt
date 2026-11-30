@@ -262,3 +262,18 @@ Blank comments
   (comment)
   (comment)
   (comment))
+
+======================================
+Comment on a last line without a break
+======================================
+
+*.c text
+# trailing comment
+---
+
+(file
+  (pattern
+    (wildcard))
+  (attribute
+    (builtin_attr))
+  (comment))

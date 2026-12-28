@@ -1,16 +1,17 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "gitattributes",
-      "path": ".",
       "camelcase": "GitAttributes",
       "title": "gitattributes",
       "scope": "source.gitattributes",
-      "highlights": "queries/highlights.scm",
+      "path": ".",
       "file-types": [
         "gitattributes",
         ".gitattributes"
       ],
+      "highlights": "queries/highlights.scm",
       "class-name": "TreeSitterGitAttributes"
     }
   ],
@@ -27,5 +28,15 @@
     "links": {
       "repository": "https://github.com/tree-sitter-grammars/tree-sitter-gitattributes"
     }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
   }
 }

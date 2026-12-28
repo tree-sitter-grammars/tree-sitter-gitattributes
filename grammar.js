@@ -54,7 +54,7 @@ const __pattern = ($, quoted) => [
   optional(alias($.dir_sep, $.trailing_slash)) // error
 ]
 
-module.exports = grammar({
+export default grammar({
   name: 'gitattributes',
 
   extras: _ => [],

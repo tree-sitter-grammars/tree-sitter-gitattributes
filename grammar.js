@@ -72,11 +72,11 @@ export default grammar({
 
     _entry: $ => choice(
       $.comment,
-      $._attr_list,
+      $.rule,
       $.macro_def
     ),
 
-    _attr_list: $ => seq(
+    rule: $ => seq(
       prec.left(choice($.pattern, $.quoted_pattern)),
       repeat1(seq($._space, $.attribute)),
       optional($._space)
